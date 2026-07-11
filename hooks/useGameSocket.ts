@@ -5,7 +5,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { soundWin, soundLoss, soundWrong, soundCheckClear } from "@/lib/sounds";
+import { soundWrong, soundCheckClear } from "@/lib/sounds";
 import { hapticWin, hapticWrong } from "@/lib/haptics";
 import PartySocket from "partysocket";
 import { createGameSocket } from "@/lib/socket";
@@ -198,7 +198,7 @@ export function useGameSocket(playerId: string): GameSocketReturn {
           if (!prev?.vsState) return prev;
           const existing = prev.vsState[msg.playerId];
           if (!existing) return prev;
-          const updated: VSPlayerState = { ...existing, isFinished: true, isCorrect: msg.isCorrect, incorrectCells: msg.incorrectCells };
+          const updated: VSPlayerState = { ...existing, isFinished: msg.isCorrect, isCorrect: msg.isCorrect, incorrectCells: msg.incorrectCells };
           return { ...prev, vsState: { ...prev.vsState, [msg.playerId]: updated } } as RoomState;
         });
         break;
@@ -212,7 +212,8 @@ export function useGameSocket(playerId: string): GameSocketReturn {
 
       case "gameOver":
         if (typeof window !== 'undefined') localStorage.removeItem('cw-game-active');
-        if (msg.gaveUp) { soundLoss(); }
+        // Sounds are handled in game/page.tsx where iWon is known — avoids
+        // playing the loss sound for the winner-by-forfeit.
         setRoomState((prev) => {
           if (!prev) return prev;
           let next = { ...prev, phase: "finished" as const, winnerId: msg.winnerId, finishedAt: Date.now(), gaveUp: msg.gaveUp };

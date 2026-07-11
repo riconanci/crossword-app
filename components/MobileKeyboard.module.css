@@ -2,20 +2,21 @@
 
 .keyboard {
   width: 100%;
-  background: #d1d5db;
-  padding: 6px 4px;
-  /* Safe area inset for iPhone home bar + extra for browser toolbar */
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+  background: #d4d6dc;
+  padding: 8px 4px 6px;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
   user-select: none;
   -webkit-user-select: none;
   flex-shrink: 0;
+  border-top: 0.5px solid rgba(0,0,0,0.08);
 }
 
 [data-theme="dark"] .keyboard {
-  background: #1a1a1a;
+  background: #131316;
+  border-top-color: #232327;
 }
 
 .row {
@@ -27,33 +28,36 @@
 .key {
   flex: 1;
   max-width: 42px;
-  height: 44px;
+  height: 46px;
   background: #ffffff;
-  border-radius: 5px;
-  font-size: 1rem;
+  border-radius: 6px;
+  font-size: 1.0625rem;
   font-weight: 500;
-  color: #000;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.3);
+  color: #141413;
+  box-shadow: 0 1px 0 rgba(20,20,19,0.28);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.08s;
+  transition: transform 0.06s var(--ease-out), background 0.06s;
   border: none;
   touch-action: manipulation;
 }
 
 [data-theme="dark"] .key {
-  background: #3a3a3c;
-  color: #fff;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  background: #2c2c31;
+  color: #f2f1ee;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.6);
 }
 
 .key:active {
-  background: #aaa;
+  background: #ffd60a;
+  color: #141413;
+  transform: scale(0.94);
 }
 [data-theme="dark"] .key:active {
-  background: #555;
+  background: #ffd60a;
+  color: #141413;
 }
 
 /* ⌫ and → keys are slightly wider + darker */

@@ -131,11 +131,18 @@ const TEMPLATES: Record<BoardSize, number[][][]> = {
 
 interface WordEntry { word: string; clue: string; }
 
+// Generic filler clues (from the english-words expansion) — real NYT-style
+// clues should always be preferred when the fill allows it.
+const PLACEHOLDER_CLUE = /^(Common|Familiar|Standard|Typical|Regular|Three letters|Four-letter|Five-letter|Six-letter|Seven-letter|Short|Brief|Quick|Simple|Everyday|Basic|Mini|Tiny)\b/;
+
 const byLength: Record<number, WordEntry[]> = {};
+const byLengthReal: Record<number, WordEntry[]> = {};   // real, curated clues
+const byLengthFiller: Record<number, WordEntry[]> = {}; // generic filler clues
 for (const e of (WORD_BANK as WordEntry[])) {
   const l = e.word.length;
-  if (!byLength[l]) byLength[l] = [];
+  if (!byLength[l]) { byLength[l] = []; byLengthReal[l] = []; byLengthFiller[l] = []; }
   (byLength[l] as WordEntry[]).push(e);
+  (PLACEHOLDER_CLUE.test(e.clue) ? byLengthFiller[l]! : byLengthReal[l]!).push(e);
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -310,10 +317,15 @@ function backtrack(slots: Slot[]): { filled: FilledSlot[]; answers: Record<numbe
   const used = new Set<string>();
   const filled: FilledSlot[] = new Array(slots.length);
 
-  // Shuffle each word list ONCE per attempt — never inside recursion
+  // Shuffle each word list ONCE per attempt — never inside recursion.
+  // Real-clue words go FIRST so fills prefer good clues; filler words are
+  // only reached when crossing constraints rule out all real-clue options.
   const shuffled: Record<number, WordEntry[]> = {};
   for (const len of new Set(slots.map((s) => s.length))) {
-    shuffled[len] = shuffle(byLength[len] ?? []);
+    shuffled[len] = [
+      ...shuffle(byLengthReal[len] ?? []),
+      ...shuffle(byLengthFiller[len] ?? []),
+    ];
   }
 
   let nodes = 0;
@@ -362,7 +374,10 @@ function greedyFill(slots: Slot[]): { filled: FilledSlot[]; answers: Record<numb
   const used = new Set<string>();
 
   const filled: FilledSlot[] = slots.map((slot) => {
-    const pool = shuffle(byLength[slot.length] ?? []);
+    const pool = [
+      ...shuffle(byLengthReal[slot.length] ?? []),
+      ...shuffle(byLengthFiller[slot.length] ?? []),
+    ];
     const best =
       pool.find((e) => !used.has(e.word) && slot.cells.every((ci, k) =>
         answers[ci] === undefined || answers[ci] === e.word[k]

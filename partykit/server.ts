@@ -455,7 +455,9 @@ export default class CrosswordServer implements Party.Server {
     );
     const isCorrect = incorrectCells.length === 0;
 
-    vs.isFinished = true;
+    // Only lock isFinished on a WIN. A wrong attempt keeps the game live so
+    // fixing letters re-triggers auto-validation (otherwise winning becomes impossible).
+    vs.isFinished = isCorrect;
     vs.isCorrect = isCorrect;
     vs.incorrectCells = incorrectCells;
 

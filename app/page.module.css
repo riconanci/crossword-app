@@ -30,14 +30,17 @@
 }
 
 .logoMark {
-  font-size: 1.1rem;
-  color: var(--accent-warm);
-  animation: spin 8s linear infinite;
+  display: grid;
+  grid-template-columns: repeat(2, 8px);
+  grid-template-rows: repeat(2, 8px);
+  gap: 1.5px;
 }
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+.logoMark i {
+  background: var(--text-primary);
+  border-radius: 1px;
+}
+.logoMark i:nth-child(2) {
+  background: var(--cell-selected);
 }
 
 .logoText {
@@ -84,34 +87,95 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Hero text ── */
+/* ── Hero: crossing wordmark ── */
 .hero {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
 }
 
-.heroTitle {
-  font-size: clamp(1.5rem, 5vw, 3.25rem);
+.wordmark {
+  display: grid;
+  grid-template-columns: repeat(3, clamp(52px, 13vw, 68px));
+  grid-template-rows: repeat(3, clamp(52px, 13vw, 68px));
+  gap: 0;
+}
+
+.wmCell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--text-primary);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  font-size: clamp(1.5rem, 5vw, 2rem);
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  animation: wmType 0.3s var(--ease-out) both;
+  user-select: none;
+}
+
+.wmNum {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+/* letters type themselves in: T, W, O, then N, E */
+.wm1 { animation-delay: 0.15s; }
+.wm2 { animation-delay: 0.3s; }
+.wm3 { animation-delay: 0.45s; }
+.wm4 { animation-delay: 0.65s; }
+.wm5 { animation-delay: 0.8s; }
+
+@keyframes wmType {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* the shared O — where the two words meet — takes the pencil highlight */
+.wmCross {
+  animation: wmType 0.3s var(--ease-out) both,
+             wmPulse 0.6s var(--ease-out) 1.15s both;
+}
+
+@keyframes wmPulse {
+  0%   { background: var(--surface-raised); color: var(--text-primary); }
+  40%  { background: var(--cell-selected); color: #141413; transform: scale(1.06); }
+  100% { background: var(--cell-selected); color: #141413; transform: scale(1); }
+}
+.wmCross .wmNum { transition: color 0.2s; }
+
+.heroTitle {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
 }
 
 .heroSub {
   font-size: 0.9rem;
   color: var(--text-secondary);
   font-weight: 400;
+  margin-top: -0.5rem;
 }
 
 /* ── Config card ── */
 .card {
   width: 100%;
-  max-width: 480px;
+  max-width: 420px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 1.125rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.875rem;

@@ -41,7 +41,9 @@ export default function HomePage() {
       {/* ── Header ── */}
       <header className={styles.header}>
         <div className={styles.logo}>
-          <span className={styles.logoMark}>✦</span>
+          <span className={styles.logoMark} aria-hidden>
+            <i /><i /><i /><i />
+          </span>
           <span className={styles.logoText}>Crossword</span>
         </div>
         <div className={styles.headerActions}>
@@ -51,10 +53,23 @@ export default function HomePage() {
       </header>
 
       <main className={styles.main}>
-        {/* ── Hero ── */}
-        <section className={styles.hero}>
-          <h1 className={styles.heroTitle}>Two players.<br />One puzzle.</h1>
-          <p className={styles.heroSub}>Race your partner or solve together, in real time.</p>
+        {/* ── Hero: TWO across × ONE down, crossing at the shared O ── */}
+        <section className={styles.hero} aria-label="Two players, one puzzle">
+          <div className={styles.wordmark} aria-hidden>
+            {/* row 0: T W O */}
+            <div className={`${styles.wmCell} ${styles.wm1}`} style={{ gridArea: "1/1" }}>
+              <span className={styles.wmNum}>1</span>T
+            </div>
+            <div className={`${styles.wmCell} ${styles.wm2}`} style={{ gridArea: "1/2" }}>W</div>
+            <div className={`${styles.wmCell} ${styles.wm3} ${styles.wmCross}`} style={{ gridArea: "1/3" }}>
+              <span className={styles.wmNum}>2</span>O
+            </div>
+            {/* ONE continues down */}
+            <div className={`${styles.wmCell} ${styles.wm4}`} style={{ gridArea: "2/3" }}>N</div>
+            <div className={`${styles.wmCell} ${styles.wm5}`} style={{ gridArea: "3/3" }}>E</div>
+          </div>
+          <h1 className={styles.heroTitle}>Two players. One puzzle.</h1>
+          <p className={styles.heroSub}>Race your partner, or solve it together.</p>
         </section>
 
         {/* ── Name picker (first visit) ── */}

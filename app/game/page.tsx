@@ -32,8 +32,9 @@ function GamePage() {
   const searchParams = useSearchParams();
   const { playerId, playerName, isReady } = usePlayerIdentity();
 
-  const mode = (searchParams.get("mode") ?? "vs") as GameMode;
-  const size = Number(searchParams.get("size") ?? DEFAULT_BOARD_SIZE) as BoardSize;
+  // URL params are only a pre-game hint for the lobby defaults
+  const urlMode = (searchParams.get("mode") ?? "vs") as GameMode;
+  const urlSize = Number(searchParams.get("size") ?? DEFAULT_BOARD_SIZE) as BoardSize;
 
   const {
     connectionState,
@@ -71,6 +72,21 @@ function GamePage() {
 
   const phase   = roomState?.phase ?? "lobby";
   const puzzle  = roomState?.puzzle ?? null;
+
+  // AUTHORITATIVE mode/size: from server room state (falls back to URL pre-game).
+  // Never trust URL params once a game exists — lobby selections override them.
+  const mode: GameMode  = roomState?.mode ?? urlMode;
+  const size: BoardSize = (puzzle?.size ?? urlSize) as BoardSize;
+
+  // Is every fillable cell currently filled? (used for the "keep going" nudge)
+  const boardFull = !!puzzle && puzzle.cells
+    .filter((c) => !c.isBlack)
+    .every((c) => {
+      const e = mode === "vs"
+        ? roomState?.vsState?.[playerId]?.entries?.[c.index]
+        : roomState?.teamState?.entries?.[c.index];
+      return e && e !== "";
+    });
   const myVs    = roomState?.vsState?.[playerId];
   const team    = roomState?.teamState;
 
@@ -152,10 +168,10 @@ function GamePage() {
         recordGameResult(playerId, myName, oppId, oppName, roomState.mode, size, iWon, gaveUp, completionMs);
       }
       // Fire sounds + confetti for this player
-      if (!gaveUp) {
-        if (iWon) { soundWin(); hapticWin(); setShowConfetti(true); setTimeout(() => setShowConfetti(false), 3000); }
-        else if (gameEnded) { soundLoss(); }
-      } else {
+      if (iWon) {
+        soundWin(); hapticWin();
+        setShowConfetti(true); setTimeout(() => setShowConfetti(false), 3000);
+      } else if (gameEnded) {
         soundLoss();
       }
     }
@@ -260,7 +276,7 @@ function GamePage() {
                 )}
 
                 {/* Wrong-answer nudge */}
-                {mode === "vs" && myVs?.isFinished && myVs.isCorrect === false && (
+                {mode === "vs" && boardFull && myVs?.isCorrect === false && (
                   <div className={styles.nudge}>{"Something's wrong — keep going! ✏️"}</div>
                 )}
                 {mode === "team" && team?.isComplete && team.isCorrect === false && (

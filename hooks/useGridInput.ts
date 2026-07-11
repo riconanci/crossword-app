@@ -183,12 +183,13 @@ export function useGridInput(
       // ── Letter input ──────────────────────────────────────────────────────
       if (/^[a-zA-Z]$/.test(key)) {
         const letter = key.toUpperCase();
-        // Don't overwrite locked (verified correct) cells
-        if (!correctCells.includes(selection.cellIndex)) {
+        const isLocked = correctCells.includes(selection.cellIndex);
+        if (!isLocked) {
           soundKeypress();
           hapticKeypress();
           onInput(selection.cellIndex, letter);
         }
+        // Locked cell: don't write, but still advance the cursor (NYT behavior)
 
         const clue = getActiveClue(selection);
         if (!clue) return;
@@ -197,13 +198,17 @@ export function useGridInput(
         const isLastCell = posInWord === clue.cells.length - 1;
 
         if (isLastCell) {
-          // Word complete sound
-          soundWordComplete();
-          hapticWordComplete();
+          // Chime ONLY if the whole word is now genuinely complete
+          const entriesAfter = isLocked ? entries : { ...entries, [selection.cellIndex]: letter };
+          const wordComplete = clue.cells.every((ci) => entriesAfter[ci]);
+          if (wordComplete) {
+            soundWordComplete();
+            hapticWordComplete();
+          }
           // Filled last cell of this word → go to next incomplete clue
           // (We pass entries with the just-typed letter included so we don't
           //  land back on this same clue if it's now complete.)
-          const updatedEntries = { ...entries, [selection.cellIndex]: letter };
+          const updatedEntries = isLocked ? entries : { ...entries, [selection.cellIndex]: letter };
           const clues = puzzle.clues;
           const currentIdx = clues.findIndex(
             (c) => c.number === clue.number && c.direction === clue.direction

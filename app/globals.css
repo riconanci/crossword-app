@@ -1,56 +1,58 @@
 /* app/globals.css */
-/* Design system: Apple-clean — generous whitespace, system typography, subtle depth */
+/* Design system: newsprint monochrome + pencil yellow.
+   DM Mono = the puzzle's voice (numbers, timers, clue labels).
+   DM Sans = the humans' voice (everything else). */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
 
 /* ── Tokens ── */
 :root {
-  /* Surfaces */
-  --bg: #fafafa;
-  --surface: #ffffff;
+  /* Surfaces — warm paper white, newsprint heritage */
+  --bg: #f7f6f3;
+  --surface: #fffefb;
   --surface-raised: #ffffff;
-  --surface-overlay: rgba(255, 255, 255, 0.85);
+  --surface-overlay: rgba(255, 254, 251, 0.85);
 
-  /* Text */
-  --text-primary: #0f0f0f;
-  --text-secondary: #6b6b6b;
-  --text-tertiary: #a8a8a8;
-  --text-inverse: #ffffff;
+  /* Text — warm graphite scale */
+  --text-primary: #141413;
+  --text-secondary: #6d6c68;
+  --text-tertiary: #a3a29d;
+  --text-inverse: #fffefb;
 
-  /* Borders */
-  --border: #e8e8e8;
-  --border-strong: #c8c8c8;
-  --border-focus: #0f0f0f;
+  /* Borders — hairlines, not fences */
+  --border: #e9e7e2;
+  --border-strong: #cfcdc7;
+  --border-focus: #e6b800;
 
-  /* Grid */
+  /* Grid — the one place color means something */
   --cell-bg: #ffffff;
-  --cell-black: #1a1a1a;
-  --cell-selected: #ffd60a;      /* warm yellow — NYT-like */
-  --cell-word: #fff3b0;           /* soft highlight for active word */
-  --cell-wrong: #ffdad6;          /* soft red for wrong cells */
-  --cell-partner: #ddf4ff;        /* soft blue for partner presence */
-  --cell-number: #0f0f0f;
+  --cell-black: #161616;
+  --cell-selected: #ffd60a;       /* pencil yellow — NYT vernacular */
+  --cell-word: #fff3b8;
+  --cell-wrong: #ffddd8;
+  --cell-partner: #dcf1fd;
+  --cell-number: #141413;
 
-  /* Accents */
-  --accent: #0f0f0f;
-  --accent-warm: #ff6b35;         /* vs mode — competitive warm */
-  --accent-cool: #0ea5e9;         /* team mode — collaborative cool */
+  /* Accents — mode identities only, never decoration */
+  --accent: #141413;
+  --accent-warm: #ff6b35;         /* VS */
+  --accent-cool: #0ea5e9;         /* Team */
 
   /* Status */
   --success: #16a34a;
   --error: #dc2626;
   --warning: #d97706;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+  /* Shadows — soft, single-source, no harsh doubles */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --shadow-md: 0 6px 20px -4px rgba(20, 20, 19, 0.10);
+  --shadow-lg: 0 16px 40px -8px rgba(20, 20, 19, 0.14);
 
   /* Radii */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-xl: 22px;
   --radius-full: 9999px;
 
   /* Timing */
@@ -61,44 +63,38 @@
   --duration-slow: 360ms;
 }
 
-/* ── Dark theme ── */
+/* ── Dark theme — how this app is actually played ── */
 [data-theme="dark"] {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface-raised: #1c1c1c;
-  --surface-overlay: rgba(20, 20, 20, 0.90);
+  --bg: #0b0b0d;
+  --surface: #131316;
+  --surface-raised: #1a1a1e;
+  --surface-overlay: rgba(19, 19, 22, 0.88);
 
-  --text-primary: #f5f5f5;
-  --text-secondary: #888888;
-  --text-tertiary: #555555;
-  --text-inverse: #0f0f0f;
+  --text-primary: #f2f1ee;
+  --text-secondary: #8f8e8a;
+  --text-tertiary: #575653;
+  --text-inverse: #141413;
 
-  --border: #282828;
-  --border-strong: #3a3a3a;
-  --border-focus: #f5f5f5;
+  --border: #232327;
+  --border-strong: #38383d;
+  --border-focus: #ffd60a;
 
-  --cell-bg: #1c1c1c;
-  --cell-black: #050505;
+  --cell-bg: #1d1d21;
+  --cell-black: #060607;
   --cell-selected: #ffd60a;
-  --cell-word: #2d2700;
-  --cell-wrong: #3d0a0a;
-  --cell-partner: #001e2d;
-  --cell-number: #f5f5f5;
+  --cell-word: #33290a;
+  --cell-wrong: #3f0f0e;
+  --cell-partner: #0a2434;
+  --cell-number: #f2f1ee;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
-  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
 }
 
-/* ── Accent: Warm (orange) ── */
-[data-accent="warm"] {
-  --accent: #ff6b35;
-}
-
-/* ── Accent: Cool (blue) ── */
-[data-accent="cool"] {
-  --accent: #0ea5e9;
-}
+/* ── Accent overrides (mode pages) ── */
+[data-accent="warm"] { --accent: #ff6b35; }
+[data-accent="cool"] { --accent: #0ea5e9; }
 
 /* ── Reset ── */
 *, *::before, *::after {
@@ -130,13 +126,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 div[role="gridcell"] { touch-action: manipulation; }
 input { font-family: inherit; }
 
-/* ── Utility classes ── */
+/* ── Utilities ── */
 .mono {
   font-family: 'DM Mono', 'Menlo', monospace;
   font-size: 0.9em;
 }
 
-/* ── Layout ── */
 .container {
   width: 100%;
   max-width: 1100px;
@@ -144,7 +139,7 @@ input { font-family: inherit; }
   padding: 0 1.5rem;
 }
 
-/* ── Page transition ── */
+/* ── Motion ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -154,7 +149,15 @@ input { font-family: inherit; }
   animation: fadeUp var(--duration-slow) var(--ease-out) both;
 }
 
-/* ── Focus visible ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Focus — pencil yellow, the app's own highlighter ── */
 :focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
@@ -172,5 +175,5 @@ input { font-family: inherit; }
 /* ── Selection ── */
 ::selection {
   background: var(--cell-selected);
-  color: var(--text-primary);
+  color: #141413;
 }
