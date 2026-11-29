@@ -645,8 +645,9 @@ function FinishedPanel({
       <div className={styles.finished}>
         <div className={styles.finishedCard}>
           <div className={styles.finishedEmoji}>🎉</div>
-          <h2 className={styles.finishedTitle}>Puzzle solved!</h2>
-          <p className={styles.finishedTime}>Finished together in <strong>{timeStr}</strong></p>
+          <h2 className={styles.finishedTitle}>Solved together</h2>
+          <div className={styles.timeHeroLabel}>Your time</div>
+          <div className={styles.timeHero}>{timeStr}</div>
           <div className={styles.finishedBtns}>
             <button className={styles.rematchBtn} onClick={onRematch}>Rematch ⚡</button>
             <button className={styles.restartBtnAlt} onClick={onRestart}>Change game</button>
@@ -663,7 +664,8 @@ function FinishedPanel({
         <div className={`${styles.finishedCard} ${styles.finishedWin}`}>
           <div className={styles.finishedEmoji}>🏆</div>
           <h2 className={styles.finishedTitle}>You win!</h2>
-          <p className={styles.finishedTime}>Solved in <strong>{timeStr}</strong></p>
+          <div className={styles.timeHeroLabel}>Solved in</div>
+          <div className={styles.timeHero}>{timeStr}</div>
           <div className={styles.finishedBtns}>
             <button className={styles.rematchBtn} onClick={onRematch}>Rematch ⚡</button>
             <button className={styles.restartBtnAlt} onClick={onRestart}>Change game</button>
@@ -680,7 +682,8 @@ function FinishedPanel({
         <h2 className={styles.finishedTitle}>
           {winner?.name ?? "Opponent"} wins!
         </h2>
-        <p className={styles.finishedSubtitle}>They solved it in <strong>{timeStr}</strong></p>
+        <div className={styles.timeHeroLabel}>Their time</div>
+        <div className={`${styles.timeHero} ${styles.timeHeroMuted}`}>{timeStr}</div>
         <p className={styles.finishedTime} style={{ marginTop: 0 }}>Keep going — you{"'"}ve got this</p>
         <button className={styles.restartBtn} onClick={onRestart}>Play again</button>
       </div>

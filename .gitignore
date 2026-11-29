@@ -28,3 +28,4 @@ yarn-error.log*
 crossword-app/
 _shot.mjs
 _giveup.mjs
+_stats_shot.mjs

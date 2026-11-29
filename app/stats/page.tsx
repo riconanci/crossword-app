@@ -169,6 +169,12 @@ function VSTab({ me, opp }: { me: PlayerRecord | null; opp: PlayerRecord | null 
         )}
       </div>
 
+      {/* ── Win streaks ── */}
+      <div className={styles.streakRow}>
+        <StreakChip name={myName}  streak={meVS?.streak ?? 0}  best={meVS?.bestStreak ?? 0} />
+        <StreakChip name={oppName} streak={oppVS?.streak ?? 0} best={oppVS?.bestStreak ?? 0} />
+      </div>
+
       {/* ── Best times ── */}
       {(me?.bestTimes || opp?.bestTimes) && (
         <BestTimesCard me={me} opp={opp} myName={myName} oppName={oppName} />
@@ -200,6 +206,8 @@ function TeamTab({ me, opp }: { me: PlayerRecord | null; opp: PlayerRecord | nul
   const played   = meT?.played   ?? oppT?.played   ?? 0;
   const won      = meT?.won      ?? oppT?.won      ?? 0;
   const forfeits = meT?.forfeits ?? oppT?.forfeits ?? 0;
+  const streak      = meT?.streak      ?? oppT?.streak      ?? 0;
+  const bestStreak  = meT?.bestStreak  ?? oppT?.bestStreak  ?? 0;
   const winPct = played > 0 ? won / played : 0;
 
   const myName  = me?.playerName  || "You";
@@ -220,6 +228,11 @@ function TeamTab({ me, opp }: { me: PlayerRecord | null; opp: PlayerRecord | nul
             style={{ width: `${Math.round(winPct * 100)}%` }}
           />
         </div>
+        {bestStreak > 0 && (
+          <div className={styles.teamStreakLine}>
+            🔥 {streak > 0 ? `${streak} in a row` : "Streak broken"} · best {bestStreak}
+          </div>
+        )}
         <div className={styles.h2hSub}>
           {played === 0
             ? "No Team games yet"
@@ -307,6 +320,7 @@ function SizeCard({
       </div>
       <div className={styles.vsGrid}>
         <span className={styles.vsPlayerName}>{myName}</span>
+        <span aria-hidden />{/* spacer for the 3-column grid's label column */}
         <span className={styles.vsPlayerName} style={{ textAlign: "right" }}>{oppName}</span>
 
         <StatPair label="Played"   left={myPlayed}  right={oppPlayed} />
@@ -417,5 +431,20 @@ function StatPair({
       <span className={styles.statKeyCenter}>{label}</span>
       <span className={`${styles.statVal} ${styles.statValRight} ${cls}`}>{right}</span>
     </>
+  );
+}
+
+
+// ─── Streak chip ──────────────────────────────────────────────────────────────
+
+function StreakChip({ name, streak, best }: { name: string; streak: number; best: number }) {
+  return (
+    <div className={styles.streakChip} data-live={streak > 0}>
+      <span className={styles.streakName}>{name}</span>
+      <span className={styles.streakValue}>
+        {streak > 0 ? `🔥 ${streak}` : "—"}
+      </span>
+      <span className={styles.streakBest}>best {best}</span>
+    </div>
   );
 }

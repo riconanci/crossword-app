@@ -17,6 +17,10 @@ export interface ModeStats {
   played: number;
   won: number;
   forfeits: number;
+  /** Current consecutive-win streak (resets on any loss or forfeit) */
+  streak: number;
+  /** Best streak ever reached */
+  bestStreak: number;
   bySize: Partial<Record<BoardSize, SizeStats>>;
 }
 
@@ -52,7 +56,7 @@ function savePairStats(pair: Record<string, PlayerRecord>) {
 }
 
 function emptyModeStats(): ModeStats {
-  return { played: 0, won: 0, forfeits: 0, bySize: {} };
+  return { played: 0, won: 0, forfeits: 0, streak: 0, bestStreak: 0, bySize: {} };
 }
 
 function emptyRecord(playerId: string, playerName: string): PlayerRecord {
@@ -70,6 +74,10 @@ function addResult(mode: ModeStats, size: BoardSize, won: boolean, forfeit: bool
   mode.played++;
   if (won) mode.won++;
   if (forfeit) mode.forfeits++;
+  // Streak: wins extend it, any loss (forfeit included) resets it.
+  // Legacy records written before streaks existed default to 0.
+  mode.streak = won ? (mode.streak ?? 0) + 1 : 0;
+  mode.bestStreak = Math.max(mode.bestStreak ?? 0, mode.streak);
   if (!mode.bySize[size]) mode.bySize[size] = { played: 0, won: 0, forfeits: 0 };
   mode.bySize[size]!.played++;
   if (won) mode.bySize[size]!.won++;
