@@ -46,13 +46,16 @@
 }
 
 .modeBadge {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  padding: 0.25rem 0.625rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.625rem;
   border-radius: var(--radius-full);
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text-primary);
+  line-height: 1;
 }
 
 .modeBadge[data-mode="vs"] {
@@ -70,11 +73,12 @@
 .sizeBadge {
   font-family: 'DM Mono', monospace;
   font-size: 0.75rem;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 0.25rem 0.5rem;
+  padding: 0.3rem 0.5rem;
   border-radius: var(--radius-full);
+  line-height: 1;
 }
 
 .topbarRight {
@@ -844,8 +848,9 @@
 }
 
 .activeClueBody {
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -932,3 +937,68 @@
   margin-left: auto; /* push to right end */
 }
 .deleteBtn:active { background: var(--border); }
+
+
+/* ── Playing layout groups ── */
+.boardGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  /* Stretch the column so the control group can sink to the bottom,
+     sitting right above the keyboard in the thumb zone. */
+  .gameScrollArea { min-height: 100%; }
+  .gameLayout { flex: 1; }
+  .gridArea:has(.controlGroup) {
+    flex: 1;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .controlGroup { padding-bottom: 0.25rem; }
+}
+
+/* ── Lobby player tiles — players as crossword cells ── */
+.playerTile {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cell-bg);
+  border: 1.5px solid var(--text-primary);
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.playerTile .playerDot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  box-sizing: content-box;
+}
+
+.tileWaiting {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--text-tertiary);
+  animation: pulse 1.5s ease-in-out infinite;
+}

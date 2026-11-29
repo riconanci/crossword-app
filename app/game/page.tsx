@@ -196,7 +196,7 @@ function GamePage() {
 
         <div className={styles.topbarCenter}>
           <span className={styles.modeBadge} data-mode={mode}>
-            {mode === "vs" ? "⚔️ VS" : "🤝 Team"}
+            {mode === "vs" ? "VS" : "TEAM"}
           </span>
           <span className={styles.sizeBadge}>{size}×{size}</span>
         </div>
@@ -235,6 +235,7 @@ function GamePage() {
             <div className={styles.gameScrollArea}>
             <div className={styles.gameLayout}>
               <div className={styles.gridArea}>
+                <div className={styles.boardGroup}>
 
                 {/* Partner label (Team) */}
                 {mode === "team" && (
@@ -260,7 +261,9 @@ function GamePage() {
                   onKeyDown={(e) => { grid.handleKey(e.key); }}
                   gridRef={grid.gridRef}
                 />
+                </div>
 
+                <div className={styles.controlGroup}>
                 {/* ── Active clue bar — below grid, above action row ── */}
                 {grid.activeClue && (
                   <div className={styles.activeClueBar}>
@@ -318,6 +321,7 @@ function GamePage() {
                   )}
 
                 </div>
+                </div>{/* end controlGroup */}
               </div>
 
               {/* ── Clue panel — desktop sidebar only ── */}
@@ -491,7 +495,10 @@ function LobbyPanel({
         <div className={styles.playerList}>
           {online.map((p) => (
             <div key={p.id} className={styles.playerRow}>
-              <span className={styles.playerDot} />
+              <span className={styles.playerTile}>
+                {p.name.charAt(0).toUpperCase()}
+                <span className={styles.playerDot} />
+              </span>
               <span className={styles.playerRowName}>
                 {p.name}
                 {p.id === playerId && <span className={styles.youBadge}>you</span>}
@@ -500,7 +507,7 @@ function LobbyPanel({
           ))}
           {online.length < 2 && (
             <div className={styles.playerRow}>
-              <span className={`${styles.playerDot} ${styles.dotWaiting}`} />
+              <span className={`${styles.playerTile} ${styles.tileWaiting}`}>?</span>
               <span className={styles.playerRowName} style={{ opacity: 0.4 }}>Waiting for partner…</span>
             </div>
           )}
@@ -517,7 +524,7 @@ function LobbyPanel({
                 onClick={() => setLobbyMode(m)}
                 data-mode={m}
               >
-                {m === "vs" ? "⚔️ VS" : "🤝 Team"}
+                {m === "vs" ? "VS" : "Team"}
               </button>
             ))}
           </div>

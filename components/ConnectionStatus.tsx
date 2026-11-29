@@ -9,11 +9,11 @@ interface Props {
 }
 
 const LABELS: Record<ConnectionState, string> = {
-  connecting: "Connecting…",
-  connected: "Connected",
-  disconnected: "Disconnected",
-  error: "Connection error",
-  demo: "Demo mode",
+  connecting: "…",
+  connected: "Live",
+  disconnected: "Offline",
+  error: "Error",
+  demo: "Demo",
 };
 
 export function ConnectionStatus({ state }: Props) {

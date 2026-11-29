@@ -139,7 +139,7 @@ export function CrosswordGrid({
             {cell.startNumber !== null && (
               <span className={styles.cellNum}>{cell.startNumber}</span>
             )}
-            <span className={styles.cellLetter}>{letter}</span>
+            <span key={letter || "e"} className={styles.cellLetter}>{letter}</span>
           </div>
         );
       })}

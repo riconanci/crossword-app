@@ -25,3 +25,6 @@ yarn-error.log*
 
 # PartyKit
 .partykit/
+crossword-app/
+_shot.mjs
+_giveup.mjs
